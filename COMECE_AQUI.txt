@@ -1,0 +1,145 @@
+╔════════════════════════════════════════════════════════════════════════════╗
+║                    FF ULTRA SENSI - COMECE AQUI!                          ║
+║                     Crie seu APK em 5 Minutos                             ║
+╚════════════════════════════════════════════════════════════════════════════╝
+
+🚀 OPÇÃO MAIS FÁCIL (Recomendada para Iniciantes)
+═══════════════════════════════════════════════════════════════════════════
+
+Você vai usar o PhoneGap Build - 100% Online, sem instalar nada!
+
+PASSO 1: Acesse https://build.phonegap.com/
+PASSO 2: Crie uma conta grátis (ou faça login)
+PASSO 3: Clique em "New App"
+PASSO 4: Selecione "Upload a .zip file"
+PASSO 5: Faça upload do arquivo "FFUltraSensi_HTML.zip"
+PASSO 6: Clique em "Build" para Android
+PASSO 7: Aguarde 1-2 minutos
+PASSO 8: Baixe o APK gerado
+PASSO 9: Instale no seu celular
+PASSO 10: Aproveite! 🎮
+
+═══════════════════════════════════════════════════════════════════════════
+
+⚡ OPÇÃO COM NODE.JS (Se tiver Node.js instalado)
+═══════════════════════════════════════════════════════════════════════════
+
+PASSO 1: Abra o Terminal/Prompt de Comando
+PASSO 2: Execute:
+         npm install -g cordova
+         cordova create FFUltraSensi com.ffsensi.overlay "FF Ultra Sensi"
+         cd FFUltraSensi
+         cordova platform add android
+
+PASSO 3: Copie o arquivo "index.html" para:
+         FFUltraSensi/www/index.html
+
+PASSO 4: Execute:
+         cordova build android --release
+
+PASSO 5: O APK estará em:
+         FFUltraSensi/platforms/android/app/build/outputs/apk/release/
+
+PASSO 6: Instale no seu celular
+PASSO 7: Aproveite! 🎮
+
+═══════════════════════════════════════════════════════════════════════════
+
+📱 INSTALANDO NO CELULAR
+═══════════════════════════════════════════════════════════════════════════
+
+1. Copie o arquivo APK para o celular (via USB ou email)
+2. Abra o Gerenciador de Arquivos
+3. Procure pelo arquivo APK
+4. Toque nele
+5. Clique em "Instalar"
+6. Confirme as permissões
+7. Pronto! ✅
+
+═══════════════════════════════════════════════════════════════════════════
+
+⚙️ CONFIGURAÇÃO INICIAL
+═══════════════════════════════════════════════════════════════════════════
+
+1. Abra o app "FF Ultra Sensi"
+2. Vá em Configurações → Aplicativos → FF Ultra Sensi
+3. Toque em "Permissões"
+4. Ative "Exibir sobre outros apps"
+5. Volte ao app
+6. Abra o Free Fire
+7. O painel flutuante aparecerá na lateral da tela
+8. Comece a usar! 🎮
+
+═══════════════════════════════════════════════════════════════════════════
+
+📁 ARQUIVOS INCLUSOS
+═══════════════════════════════════════════════════════════════════════════
+
+✓ index.html - Aplicativo completo
+✓ config.xml - Configuração para PhoneGap/Cordova
+✓ package.json - Dependências do projeto
+✓ capacitor.config.json - Configuração do Capacitor
+✓ README.md - Documentação
+✓ GUIA_CRIAR_APK.md - Guia detalhado
+✓ COMECE_AQUI.txt - Este arquivo
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎯 RESUMO RÁPIDO
+═══════════════════════════════════════════════════════════════════════════
+
+Sem Node.js?
+→ Use PhoneGap Build (https://build.phonegap.com/)
+
+Com Node.js?
+→ Use Cordova (npm install -g cordova)
+
+Quer mais detalhes?
+→ Leia GUIA_CRIAR_APK.md
+
+Dúvidas na instalação?
+→ Leia README.md
+
+═══════════════════════════════════════════════════════════════════════════
+
+💡 DICA IMPORTANTE
+═══════════════════════════════════════════════════════════════════════════
+
+Se você não tem Node.js instalado e não quer instalar, use o PhoneGap Build!
+É a forma MAIS FÁCIL e não precisa instalar nada no seu computador.
+
+Acesse: https://build.phonegap.com/
+
+═══════════════════════════════════════════════════════════════════════════
+
+🎮 FUNCIONALIDADES DO APP
+═══════════════════════════════════════════════════════════════════════════
+
+✅ Painel flutuante na lateral da tela
+✅ Slider de sensibilidade (0-100)
+✅ Slider de DPI (200-1000)
+✅ Toggles para Recuo, Headshot e Estabilizador
+✅ 3 presets rápidos (Headshot Pro, Balanced, Agressivo)
+✅ Métricas em tempo real (Precisão, Recuo, Estabilidade)
+✅ Design cyberpunk neon
+✅ Funciona sobre qualquer app (inclusive Free Fire)
+
+═══════════════════════════════════════════════════════════════════════════
+
+⚠️ AVISO LEGAL
+═══════════════════════════════════════════════════════════════════════════
+
+Este aplicativo:
+✓ NÃO modifica o Free Fire
+✓ NÃO injeta código no jogo
+✓ É apenas uma ferramenta de configuração
+✓ Segue os termos de serviço do Free Fire
+
+Uso responsável é obrigatório!
+
+═══════════════════════════════════════════════════════════════════════════
+
+Desenvolvido com ❤️ para dominar o Free Fire
+
+FF Ultra Sensi v1.0.0 - Overlay Flutuante
+═══════════════════════════════════════════════════════════════════════════

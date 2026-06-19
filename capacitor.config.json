@@ -1,0 +1,13 @@
+{
+  "appId": "com.ffsensi.overlay",
+  "appName": "FF Ultra Sensi",
+  "webDir": ".",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchShowDuration": 0
+    }
+  }
+}

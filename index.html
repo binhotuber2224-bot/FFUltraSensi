@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FF Ultra Sensi - Overlay</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #0a0e27;
+            color: #e0e0e0;
+            overflow: hidden;
+        }
+
+        .container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #0a0e27 0%, #1a1f3a 100%);
+            position: relative;
+        }
+
+        /* Grid Background */
+        .grid-bg {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(0deg, rgba(0,217,255,0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0,217,255,0.1) 1px, transparent 1px);
+            background-size: 30px 30px;
+            animation: moveGrid 20s linear infinite;
+            pointer-events: none;
+        }
+
+        @keyframes moveGrid {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(30px); }
+        }
+
+        .panel {
+            position: relative;
+            z-index: 10;
+            width: 90%;
+            max-width: 320px;
+            background: rgba(10, 14, 39, 0.95);
+            border: 2px solid #00d9ff;
+            border-radius: 12px;
+            padding: 20px;
+            box-shadow: 0 0 20px rgba(0, 217, 255, 0.5);
+            backdrop-filter: blur(10px);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #00ff88;
+            padding-bottom: 12px;
+        }
+
+        .header h1 {
+            color: #00ff88;
+            font-size: 18px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px #00ff88;
+        }
+
+        .header p {
+            color: #a0a0a0;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .metrics {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .metric {
+            background: rgba(0, 217, 255, 0.1);
+            border: 1px solid #00d9ff;
+            border-radius: 8px;
+            padding: 8px;
+            text-align: center;
+        }
+
+        .metric-value {
+            font-size: 20px;
+            font-weight: bold;
+            color: #00ff88;
+        }
+
+        .metric-label {
+            font-size: 10px;
+            color: #a0a0a0;
+            margin-top: 4px;
+        }
+
+        .control-group {
+            margin-bottom: 16px;
+        }
+
+        .control-label {
+            font-size: 12px;
+            color: #e0e0e0;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 6px;
+            border-radius: 3px;
+            background: linear-gradient(90deg, #00ff88, #00d9ff);
+            outline: none;
+            -webkit-appearance: none;
+            appearance: none;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #00ff88;
+            cursor: pointer;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .slider::-moz-range-thumb {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #00ff88;
+            cursor: pointer;
+            border: none;
+            box-shadow: 0 0 10px #00ff88;
+        }
+
+        .slider-value {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 4px;
+            font-size: 11px;
+            color: #a0a0a0;
+        }
+
+        .buttons {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .btn {
+            padding: 8px;
+            border: 2px solid;
+            border-radius: 6px;
+            background: transparent;
+            color: white;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+            text-shadow: 0 0 5px currentColor;
+        }
+
+        .btn-recoil {
+            border-color: #00ff88;
+            color: #00ff88;
+        }
+
+        .btn-recoil:hover {
+            background: #00ff88;
+            color: #0a0e27;
+        }
+
+        .btn-recoil.active {
+            background: #00ff88;
+            color: #0a0e27;
+        }
+
+        .btn-headshot {
+            border-color: #00d9ff;
+            color: #00d9ff;
+        }
+
+        .btn-headshot:hover {
+            background: #00d9ff;
+            color: #0a0e27;
+        }
+
+        .btn-headshot.active {
+            background: #00d9ff;
+            color: #0a0e27;
+        }
+
+        .btn-stabilizer {
+            border-color: #ff006e;
+            color: #ff006e;
+        }
+
+        .btn-stabilizer:hover {
+            background: #ff006e;
+            color: white;
+        }
+
+        .btn-stabilizer.active {
+            background: #ff006e;
+            color: white;
+        }
+
+        .presets {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 6px;
+            margin-bottom: 12px;
+        }
+
+        .preset-btn {
+            padding: 8px;
+            border: 1px solid #00d9ff;
+            border-radius: 6px;
+            background: rgba(0, 217, 255, 0.1);
+            color: #00d9ff;
+            font-size: 10px;
+            font-weight: bold;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s ease;
+        }
+
+        .preset-btn:hover {
+            background: rgba(0, 217, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 217, 255, 0.5);
+        }
+
+        .preset-btn.active {
+            background: #00d9ff;
+            color: #0a0e27;
+            box-shadow: 0 0 15px #00d9ff;
+        }
+
+        .info-box {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            border-radius: 6px;
+            padding: 8px;
+            font-size: 11px;
+            color: #a0a0a0;
+            text-align: center;
+            margin-top: 12px;
+        }
+
+        .info-box strong {
+            color: #00ff88;
+        }
+
+        @media (max-width: 480px) {
+            .panel {
+                max-width: 95%;
+            }
+
+            .header h1 {
+                font-size: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="grid-bg"></div>
+        
+        <div class="panel">
+            <!-- Header -->
+            <div class="header">
+                <h1>⚡ FF Ultra Sensi</h1>
+                <p>Overlay Flutuante</p>
+            </div>
+
+            <!-- Métricas -->
+            <div class="metrics">
+                <div class="metric">
+                    <div class="metric-value" id="accuracyValue">88</div>
+                    <div class="metric-label">Capa %</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="recoilValue">45</div>
+                    <div class="metric-label">Recuo %</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-value" id="stabilityValue">92</div>
+                    <div class="metric-label">Estab %</div>
+                </div>
+            </div>
+
+            <!-- Sensibilidade -->
+            <div class="control-group">
+                <div class="control-label">Sensibilidade</div>
+                <input type="range" id="sensitivitySlider" class="slider" min="0" max="100" value="50">
+                <div class="slider-value">
+                    <span>0</span>
+                    <span id="sensitivityValue">50</span>
+                    <span>100</span>
+                </div>
+            </div>
+
+            <!-- DPI -->
+            <div class="control-group">
+                <div class="control-label">DPI</div>
+                <input type="range" id="dpiSlider" class="slider" min="200" max="1000" value="400" step="50">
+                <div class="slider-value">
+                    <span>200</span>
+                    <span id="dpiValue">400</span>
+                    <span>1000</span>
+                </div>
+            </div>
+
+            <!-- Toggles -->
+            <div class="buttons">
+                <button class="btn btn-recoil active" id="recoilBtn">Recuo: ON</button>
+                <button class="btn btn-headshot active" id="headshotBtn">Headshot: ON</button>
+                <button class="btn btn-stabilizer active" id="stabilizerBtn">Estab: ON</button>
+            </div>
+
+            <!-- Presets -->
+            <div class="presets">
+                <button class="preset-btn active" id="presetHeadshot">Headshot</button>
+                <button class="preset-btn" id="presetBalanced">Balanced</button>
+                <button class="preset-btn" id="presetAggressive">Agressivo</button>
+            </div>
+
+            <!-- Info -->
+            <div class="info-box">
+                <strong>Dica:</strong> Use Headshot Pro para <strong>80% de capa</strong> na cabeça!
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Elementos
+        const sensitivitySlider = document.getElementById('sensitivitySlider');
+        const dpiSlider = document.getElementById('dpiSlider');
+        const sensitivityValue = document.getElementById('sensitivityValue');
+        const dpiValue = document.getElementById('dpiValue');
+        const accuracyValue = document.getElementById('accuracyValue');
+        const recoilValue = document.getElementById('recoilValue');
+        const stabilityValue = document.getElementById('stabilityValue');
+        
+        const recoilBtn = document.getElementById('recoilBtn');
+        const headshotBtn = document.getElementById('headshotBtn');
+        const stabilizerBtn = document.getElementById('stabilizerBtn');
+        
+        const presetHeadshot = document.getElementById('presetHeadshot');
+        const presetBalanced = document.getElementById('presetBalanced');
+        const presetAggressive = document.getElementById('presetAggressive');
+
+        // Estado
+        let state = {
+            sensitivity: 50,
+            dpi: 400,
+            recoilControl: true,
+            headshot: true,
+            stabilizer: true
+        };
+
+        // Calculadora de sensibilidade
+        function calculateHeadshotAccuracy(sensitivity, dpi, hasHeadshotMode) {
+            let accuracy = 60;
+            
+            if (sensitivity >= 40 && sensitivity <= 70) accuracy += 15;
+            else if (sensitivity >= 30 && sensitivity <= 80) accuracy += 10;
+            else if (sensitivity >= 20 && sensitivity <= 90) accuracy += 5;
+            
+            if (dpi >= 400 && dpi <= 800) accuracy += 8;
+            else if (dpi >= 300 && dpi <= 1000) accuracy += 4;
+            
+            if (hasHeadshotMode) accuracy += 5;
+            
+            return Math.min(100, Math.max(0, accuracy));
+        }
+
+        function calculateRecoilReduction(sensitivity, hasRecoilControl, hasStabilizer) {
+            if (!hasRecoilControl) return 0;
+            
+            let reduction = 30;
+            
+            if (sensitivity >= 20 && sensitivity <= 40) reduction += 20;
+            else if (sensitivity > 40 && sensitivity <= 60) reduction += 15;
+            else if (sensitivity > 60) reduction += 10;
+            
+            if (hasStabilizer) reduction += 15;
+            
+            return Math.min(100, reduction);
+        }
+
+        function calculateStability(sensitivity, dpi, hasStabilizer, hasRecoilControl) {
+            let stability = 50;
+            
+            if (sensitivity >= 40 && sensitivity <= 70) stability += 20;
+            else if (sensitivity >= 30 && sensitivity <= 80) stability += 15;
+            
+            if (dpi >= 400 && dpi <= 800) stability += 15;
+            else if (dpi >= 300 && dpi <= 1000) stability += 10;
+            
+            if (hasStabilizer) stability += 10;
+            if (hasRecoilControl) stability += 8;
+            
+            return Math.min(100, stability);
+        }
+
+        // Atualizar métricas
+        function updateMetrics() {
+            const accuracy = calculateHeadshotAccuracy(state.sensitivity, state.dpi, state.headshot);
+            const recoil = calculateRecoilReduction(state.sensitivity, state.recoilControl, state.stabilizer);
+            const stability = calculateStability(state.sensitivity, state.dpi, state.stabilizer, state.recoilControl);
+            
+            accuracyValue.textContent = accuracy;
+            recoilValue.textContent = recoil;
+            stabilityValue.textContent = stability;
+        }
+
+        // Event Listeners - Sliders
+        sensitivitySlider.addEventListener('input', (e) => {
+            state.sensitivity = parseInt(e.target.value);
+            sensitivityValue.textContent = state.sensitivity;
+            updateMetrics();
+        });
+
+        dpiSlider.addEventListener('input', (e) => {
+            state.dpi = parseInt(e.target.value);
+            dpiValue.textContent = state.dpi;
+            updateMetrics();
+        });
+
+        // Event Listeners - Toggles
+        recoilBtn.addEventListener('click', () => {
+            state.recoilControl = !state.recoilControl;
+            recoilBtn.textContent = state.recoilControl ? 'Recuo: ON' : 'Recuo: OFF';
+            recoilBtn.classList.toggle('active');
+            updateMetrics();
+        });
+
+        headshotBtn.addEventListener('click', () => {
+            state.headshot = !state.headshot;
+            headshotBtn.textContent = state.headshot ? 'Headshot: ON' : 'Headshot: OFF';
+            headshotBtn.classList.toggle('active');
+            updateMetrics();
+        });
+
+        stabilizerBtn.addEventListener('click', () => {
+            state.stabilizer = !state.stabilizer;
+            stabilizerBtn.textContent = state.stabilizer ? 'Estab: ON' : 'Estab: OFF';
+            stabilizerBtn.classList.toggle('active');
+            updateMetrics();
+        });
+
+        // Presets
+        presetHeadshot.addEventListener('click', () => {
+            state = { sensitivity: 55, dpi: 400, recoilControl: true, headshot: true, stabilizer: true };
+            updateUI();
+            updateMetrics();
+            setActivePreset(presetHeadshot);
+        });
+
+        presetBalanced.addEventListener('click', () => {
+            state = { sensitivity: 45, dpi: 600, recoilControl: true, headshot: true, stabilizer: true };
+            updateUI();
+            updateMetrics();
+            setActivePreset(presetBalanced);
+        });
+
+        presetAggressive.addEventListener('click', () => {
+            state = { sensitivity: 70, dpi: 800, recoilControl: true, headshot: false, stabilizer: true };
+            updateUI();
+            updateMetrics();
+            setActivePreset(presetAggressive);
+        });
+
+        function updateUI() {
+            sensitivitySlider.value = state.sensitivity;
+            sensitivityValue.textContent = state.sensitivity;
+            dpiSlider.value = state.dpi;
+            dpiValue.textContent = state.dpi;
+            
+            recoilBtn.textContent = state.recoilControl ? 'Recuo: ON' : 'Recuo: OFF';
+            recoilBtn.classList.toggle('active', state.recoilControl);
+            
+            headshotBtn.textContent = state.headshot ? 'Headshot: ON' : 'Headshot: OFF';
+            headshotBtn.classList.toggle('active', state.headshot);
+            
+            stabilizerBtn.textContent = state.stabilizer ? 'Estab: ON' : 'Estab: OFF';
+            stabilizerBtn.classList.toggle('active', state.stabilizer);
+        }
+
+        function setActivePreset(btn) {
+            document.querySelectorAll('.preset-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+        }
+
+        // Inicializar
+        updateMetrics();
+    </script>
+</body>
+</html>
